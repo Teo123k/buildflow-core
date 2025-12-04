@@ -2,49 +2,32 @@ import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
-    const { message, projectId } = await req.json();
+    const body = await req.json();
 
-    if (!message) {
-      return NextResponse.json(
-        { reply: "No message sent to server." },
-        { status: 400 }
-      );
-    }
+    const { message, projectId, role = "dev" } = body;
 
-    const baseUrl =
-      process.env.NEXT_PUBLIC_URL || "http://localhost:3000";
+    console.log("📨 FORWARDING MESSAGE:", message);
 
-    // 🔥 Dev-Agent expects: { messages: [ { role, content } ] }
-    const devAgentPayload = {
-      messages: [
-        {
-          role: "user",
-          content: message,
-        },
-      ],
-      projectId: projectId || "unknown",
-    };
-
-    const res = await fetch(`${baseUrl}/api/dev-agent`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/dev-agent`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(devAgentPayload),
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        message,
+        role,
+        projectId,
+      }),
     });
 
     const data = await res.json();
 
-    return NextResponse.json({
-      reply: data.reply ?? "",
-      pmOutput: data.pmOutput ?? "",
-      uxOutput: data.uxOutput ?? "",
-      devOutput: data.devOutput ?? "",
-    });
-  } catch (err: any) {
-    console.error("SEND-MESSAGE ERROR:", err);
-    return NextResponse.json(
-      { error: err.message || "Unknown error" },
-      { status: 500 }
-    );
+    console.log("📦 DEV-AGENT RESPONSE:", data);
+
+    return NextResponse.json(data);
+  } catch (err) {
+    console.log("💥 ERROR IN SEND-MESSAGE ROUTE:", err);
+    return NextResponse.json({ error: String(err) }, { status: 500 });
   }
 }
 

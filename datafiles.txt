@@ -1,0 +1,9 @@
+data/memory/ux.json
+data/memory/frontend.json
+data/memory/dev.json
+data/memory/backend.json
+data/loadProjects.ts
+data/readFileSafe.ts
+data/projects.json
+data/saveProjects.ts
+data/saveProjects.tsimport fs from "fs";
