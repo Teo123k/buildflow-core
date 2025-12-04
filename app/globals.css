@@ -1,34 +1,9 @@
-/* Global reset */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-html,
+/* OPTIONAL: your global resets or variables can go below */
 body {
-  margin: 0;
-  padding: 0;
-}
-
-/* Light, friendly base theme */
-body {
-  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  background: #fdf7ff; /* very soft pastel */
-  color: #222;
-}
-
-/* Layout shell: sidebar + main area */
-.app-shell {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* Main workspace area */
-.app-main {
-  flex: 1;
-  padding: 16px;
-  background: radial-gradient(circle at top left, #ffeef7 0, #fdf7ff 40%, #f3f8ff 100%);
-  overflow: auto;
+  background-color: #f9fafb;
 }
 

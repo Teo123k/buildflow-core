@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
+import AppShell from "@/components/layout/AppShell";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "BuildFlow",
-  description: "Friendly AI project playground",
+  description: "AI-Powered Multi-Agent Product Builder",
 };
 
 export default function RootLayout({
@@ -14,12 +13,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
-        <div className="app-shell">
-          <Sidebar />
-          <main className="app-main">
-            {children}
-          </main>
+      <body className="min-h-screen bg-gray-100 text-gray-900 antialiased">
+        {/* Center entire workspace with consistent global behavior */}
+        <div className="w-full min-h-screen flex flex-col">
+          <AppShell>{children}</AppShell>
         </div>
       </body>
     </html>
